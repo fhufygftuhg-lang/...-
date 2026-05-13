@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى روني | Forever</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ff0055;
+            --bg: #0a0a0c;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Cairo',sans-serif;
+        }
+
+        body{
+            background:var(--bg);
+            color:#fff;
+            height:100vh;
+            overflow:hidden;
+        }
+
+        /* الشاشات */
+        .screen{
+            position:fixed;
+            inset:0;
+            display:none;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            text-align:center;
+            background:var(--bg);
+            z-index:10;
+        }
+
+        .active{
+            display:flex !important;
+            animation:fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+
+        /* العداد */
+        .timer{
+            display:flex;
+            gap:10px;
+            margin:30px 0;
+        }
+
+        .t-unit{
+            background:rgba(255,255,255,0.05);
+            padding:15px;
+            border-radius:15px;
+            border-bottom:3px solid var(--accent);
+            min-width:70px;
+        }
+
+        .t-unit span{
+            display:block;
+            font-size:24px;
+            font-weight:900;
+            color:var(--accent);
+        }
+
+        /* الصورة */
+        .birthday-img{
+            width:220px;
+            margin-top:20px;
+            margin-bottom:25px;
+            border-radius:25px;
+            object-fit:cover;
+            border:2px solid var(--accent);
+            box-shadow:0 0 25px rgba(255,0,85,0.5);
+        }
+
+        /* الأزرار */
+        .btn{
+            background:var(--accent);
+            color:white;
+            border:none;
+            padding:15px 40px;
+            border-radius:50px;
+            font-weight:bold;
+            cursor:pointer;
+            box-shadow:0 5px 20px rgba(255,0,85,0.4);
+            transition:0.3s;
+            width:80%;
+            max-width:300px;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+        /* الرسالة السرية */
+        #special-world{
+            background:radial-gradient(circle,#2a0a1a,#000);
+            z-index:100;
+        }
+
+        /* رسالة الهاتف */
+        #phone-alert{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.95);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            z-index:1000;
+        }
+
+        .alert-card{
+            background:#111;
+            padding:40px;
+            border-radius:30px;
+            border:2px solid var(--accent);
+            text-align:center;
+        }
+
+        input{
+            width:80%;
+            max-width:300px;
+            padding:15px;
+            border-radius:15px;
+            border:none;
+            background:rgba(255,255,255,0.1);
+            color:#fff;
+            text-align:center;
+            font-size:18px;
+            margin-bottom:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<audio id="mainAudio" loop>
+    <source src="https://f.top4top.io/m_2120e2m561.mp3" type="audio/mpeg">
+</audio>
+
+<!-- شاشة الدخول -->
+<div id="login-screen" class="screen active">
+
+    <h1 style="color:var(--accent); margin-bottom:20px;">
+        Welcome Roro ✨
+    </h1>
+
+    <input type="password" id="pass" placeholder="كلمة السر">
+
+    <button class="btn" onclick="unlockApp()">
+        Unlock & Play Music
+    </button>
+
+</div>
+
+<!-- شاشة الرسالة -->
+<div id="msg-screen" class="screen">
+
+    <div style="
+        background:rgba(255,255,255,0.05);
+        padding:20px;
+        border-radius:20px;
+        line-height:1.8;
+        margin-bottom:20px;
+    ">
+        يا نور عيني غيابك طال واذاني غبتي من غير حتي سلام ولا كلام
+        البرنامج دا كان معمول لعيد ميلادك يا غاليه
+        بس اول عيد ميلاد ونت في حياتي
+        بس مش في حياتي للاسف ❤️
+    </div>
+
+    <button class="btn" onclick="nextScreen('main-screen')">
+        التالي
+    </button>
+
+</div>
+
+<!-- الشاشة الرئيسية -->
+<div id="main-screen" class="screen">
+
+    <p>اشطر كتوكته عيد ميلادها قرب 🎉🎂</p>
+
+    <div class="timer">
+
+        <div class="t-unit">
+            <span id="d">00</span>
+            <label>يوم</label>
+        </div>
+
+        <div class="t-unit">
+            <span id="h">00</span>
+            <label>ساعة</label>
+        </div>
+
+        <div class="t-unit">
+            <span id="m">00</span>
+            <label>دقيقة</label>
+        </div>
+
+        <div class="t-unit">
+            <span id="s">00</span>
+            <label>ثانية</label>
+        </div>
+
+    </div>
+
+    <!-- الصورة تحت العداد -->
+<img
+    class="birthday-img"
+    src="1000324089.jpg"
+    alt="photo"
+>
+
+    <button class="btn" onclick="nextScreen('special-world')">
+        🔒 افتح الرسالة السرية
+    </button>
+
+</div>
+
+<!-- الرسالة السرية -->
+<div id="special-world" class="screen">
+
+    <h1 style="font-size:50px;">💖</h1>
+
+    <h2 style="color:var(--accent); margin-bottom:20px;">
+        تملي معاك
+    </h2>
+
+    <p style="padding:20px; line-height:1.8;">
+        👀 ما حبتش،
+        ❤️ ولا حبيت،
+        😘 ولا هحب،
+        🥰 غيرك يا نور عيني..
+        <br>
+        لما كنتي موجودة كنتي مالية عليا حياتي كلها.
+    </p>
+
+    <button class="btn" onclick="nextScreen('main-screen')">
+        رجوع
+    </button>
+
+</div>
+
+<!-- رسالة النهاية -->
+<div id="phone-alert">
+
+    <div class="alert-card">
+
+        <h2 style="color:var(--accent); margin-bottom:15px;">
+            رسالة من الهاتف 🔔
+        </h2>
+
+        <p style="font-size:20px;">
+            كل سنة وأنت معايا ومالية عليا حياتي كلها ودايما فيها ❤️
+        </p>
+
+        <button
+            class="btn"
+            style="margin-top:20px;"
+            onclick="location.reload()"
+        >
+            أحبك للأبد
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    const audio = document.getElementById('mainAudio');
+
+    function unlockApp(){
+
+        const pass = document.getElementById('pass').value;
+
+        if(pass === "Rony"){
+
+            audio.play().catch(() => {
+                alert("يرجى الضغط مرة أخرى لتفعيل الأغنية");
+            });
+
+            nextScreen('msg-screen');
+
+            startCountdown();
+
+        }else{
+            alert("الباسورد خطأ");
+        }
+    }
+
+    function nextScreen(id){
+
+        document.querySelectorAll('.screen').forEach(s => {
+            s.classList.remove('active');
+        });
+
+        document.getElementById(id).classList.add('active');
+    }
+
+    function startCountdown(){
+
+        const target = new Date("May 18, 2026 00:00:00").getTime();
+
+        const itv = setInterval(() => {
+
+            const now = new Date().getTime();
+
+            const diff = target - now;
+
+            if(diff <= 0){
+
+                clearInterval(itv);
+
+                document.getElementById('phone-alert').style.display = 'flex';
+
+                return;
+            }
+
+            document.getElementById('d').innerText =
+                Math.floor(diff / (1000*60*60*24));
+
+            document.getElementById('h').innerText =
+                Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+
+            document.getElementById('m').innerText =
+                Math.floor((diff % (1000*60*60)) / (1000*60));
+
+            document.getElementById('s').innerText =
+                Math.floor((diff % (1000*60)) / 1000);
+
+        },1000);
+    }
+
+</script>
+
+</body>
+</html>
